@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A bouquet for you</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16070f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23ff4d6d'%3E%3Ccircle cy='-6' r='5'/%3E%3Ccircle cx='5.7' cy='-1.9' r='5'/%3E%3Ccircle cx='3.5' cy='4.9' r='5'/%3E%3Ccircle cx='-3.5' cy='4.9' r='5'/%3E%3Ccircle cx='-5.7' cy='-1.9' r='5'/%3E%3C/g%3E%3Ccircle r='3.6' fill='%23ffd27a'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>if(!new URLSearchParams(location.search).has('edit'))document.documentElement.classList.add('gift')</script>
+</head>
+<body>
+<main id="stage">
+<header id="head"><h1>Code bloom</h1><p id="hint" aria-live="polite"></p></header>
+<div id="seg" role="group" aria-label="Mode"><button data-m="bouquet">Bouquet</button><button data-m="garden">Garden</button></div>
+<button class="b" id="hide" aria-expanded="true">Gift view</button>
+<button id="bgb" aria-label="Background color" title="Background color" aria-expanded="false" aria-controls="bgs"><i></i></button>
+<div id="bgs" hidden></div>
+<button class="b go" id="copy">Copy gift settings</button>
+<p id="note" aria-live="polite"></p>
+</main>
+<section id="panel" aria-label="Flower controls">
+<div class="row wrap" id="kinds"></div>
+<div class="row wrap" id="cols"></div>
+<div class="row" data-for="bouquet"><button class="b grow" id="auto">Surprise me</button><button class="b" id="pop">Undo</button><button class="b go grow" id="add">Add flower</button></div>
+<div class="row" data-for="garden"><label for="pet">Petals</label><input id="pet" type="range" min="4" max="14" value="8"><button class="b" id="undo">Undo</button><button class="b go" id="again">Bloom</button></div>
+<div class="row"><input id="word" maxlength="40" autocomplete="off" aria-label="Name or message inside the petals" placeholder="Name in the petals"><div class="row" id="paper" data-for="bouquet" role="group" aria-label="Wrapping paper"></div></div>
+</section>
+<script src="js/three.min.js"></script>
+<script src="js/gift.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
