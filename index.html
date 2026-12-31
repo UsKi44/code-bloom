@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#16070f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg fill='%23ff4d6d'%3E%3Ccircle cy='-6' r='5'/%3E%3Ccircle cx='5.7' cy='-1.9' r='5'/%3E%3Ccircle cx='3.5' cy='4.9' r='5'/%3E%3Ccircle cx='-3.5' cy='4.9' r='5'/%3E%3Ccircle cx='-5.7' cy='-1.9' r='5'/%3E%3C/g%3E%3Ccircle r='3.6' fill='%23ffd27a'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 <script>if(!new URLSearchParams(location.search).has('edit'))document.documentElement.classList.add('gift')</script>
 </head>
 <body>
@@ -19,7 +19,7 @@
 <button id="bgb" aria-label="Background color" title="Background color" aria-expanded="false" aria-controls="bgs"><i></i></button>
 <div id="bgs" hidden></div>
 <div id="share"><button class="b go" id="link">Share link</button><button class="b" id="copy">Copy gift settings</button></div>
-<a class="b" id="make" href="?edit">Make your own</a>
+<a class="b go" id="make" href="?edit">Make your own</a>
 <p id="note" aria-live="polite"></p>
 </main>
 <section id="panel" aria-label="Flower controls">
@@ -31,7 +31,8 @@
 <div class="row full"><input id="msg" maxlength="200" autocomplete="off" aria-label="Message shown under the flowers" placeholder="Message on the card"></div>
 </section>
 <script src="js/three.min.js"></script>
-<script src="js/gift.js"></script>
-<script src="js/main.js"></script>
+<script src="js/gift.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
+ 

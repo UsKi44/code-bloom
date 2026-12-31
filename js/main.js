@@ -108,7 +108,7 @@ const rain=scatter(700,i=>{const a=rnd(TAU),r=rnd(10,5);return[[Math.round(r*Mat
 cloud(rain,rain,2);
 
 /* ---------- state ---------- */
-const st={mode:'bouquet',kind:'Rose',col:0,pet:8,word:'',msg:'',paper:0,bq:[],name:'',bg:'#4a1530'},NK=Object.keys(KINDS),MAX=18,BIG=innerWidth<700?11000:15000;let big,bigK=0,garden=[];
+const st={mode:'bouquet',kind:'Rose',col:0,pet:8,word:'',msg:'',paper:0,bq:[],name:'',bg:'#4a1530'},NK=Object.keys(KINDS),MAX=24,BIG=innerWidth<700?11000:15000;let big,bigK=0,garden=[];
 const skyStart=b=>({P:b.P.map((v,i)=>i%3==1?rnd(9,4):Math.round((v*1.6+rnd(1.5,-1.5))*4)/4),C:b.C.map(v=>v*.5)});
 function bloom(fresh){const b=build(st.kind,COLS[st.col],st.pet,BIG);let from;
  if(big&&!fresh){const g=big.geometry.attributes,k=bigK;from={P:new Float32Array(BIG*3),C:new Float32Array(BIG*3)};
@@ -131,10 +131,11 @@ const RECIPES=[['Rose evening',0,'R0 R1 R0 L1 R1 S1 R0 L4 S1 R0 S4 R1 S1'],['Spr
  ['Summer field',2,'U3 S4 U3 S5 U2 T0 S4 U3 S5 T2 S4 U3'],['Lilac hour',3,'R6 L6 R1 S6 R4 S5 L6 R6 S4 R1 S6 T6 S5'],
  ['White silk',1,'L4 R4 R1 S4 R4 L4 S1 R4 S4 R1 S4 R4'],['Sunset',2,'R2 L2 R0 R3 S2 R2 T0 S3 R2 T2 S3 R0 S2'],['Blue garden',1,'R5 S4 R4 S5 L5 S6 R5 S4 T5 S5 R4 S6 T5']]
  .map(([name,paper,f])=>({name,paper,f:f.split(' ').map(x=>['RTSLU'.indexOf(x[0]),+x[1]])}));
-const FN=innerWidth<700?2300:3600,LEAN=.14,WIDE=.7,FACE=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.3);let bq=[],wrap;
+const FN=innerWidth<700?2300:3600,LEAN=.14,WIDE=.98,FACE=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),.08);let bq=[],wrap;
+const FULL=22; /* flowers in a Surprise me bouquet */
 bqG.position.set(0,1.02,-.2);bqG.rotation.x=LEAN;
-function slot(i,n){const w=Math.min(WIDE,.36*Math.sqrt(n)),ph=n<2?0:w*Math.sqrt(i/(n-.55)),th=i*2.39996-3.3;
- return{hs:Math.min(.64,1.72/Math.sqrt(n)),sl:2.15+n*.025-ph*.18+(i%2?.12:0),q:new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(Math.sin(ph)*Math.sin(th),Math.cos(ph),Math.sin(ph)*Math.cos(th)).applyQuaternion(FACE)),w}}
+function slot(i,n){const w=Math.min(WIDE,.3*Math.sqrt(n)),ph=n<2?0:w*Math.sqrt(i/(n-.55)),th=i*2.39996-3.3;
+ return{hs:Math.min(.64,2.2/Math.sqrt(n)),sl:2.12-ph*.2+(i%2?.1:0),q:new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(Math.sin(ph)*Math.sin(th),Math.cos(ph),Math.sin(ph)*Math.cos(th)).applyQuaternion(FACE)),w}}
 function stalk([k,c],delay){const b=build(NK[k],COLS[c],KINDS[NK[k]].pet,FN,true);
  const m=cloud({P:b.P.map((v,i)=>i%3==1?rnd(5.5,3):v*1.5+rnd(1.2,-1.2)),C:b.C.map(v=>v*.5)},b,0);bqG.add(m);m.rotY=rnd(TAU);m.k=calm?1:-delay;return m}
 const aim=(m,s,f)=>{const u=m.material.uniforms;u.hs.value+=(s.hs-u.hs.value)*f;u.sl.value+=(s.sl-u.sl.value)*f;m.quaternion.slerp(s.q,f)};
@@ -143,20 +144,23 @@ function add(x){if(st.bq.length>=MAX)return tell('The bouquet is full: '+MAX+' f
  st.bq.push(x);const m=stalk(x,0);bq.push(m);aim(m,slot(bq.length-1,bq.length),1);st.name='';tell()}
 function swap(i,x){uproot(bq[i]);st.bq[i]=x;bq[i]=stalk(x,0);aim(bq[i],slot(i,bq.length),1);st.name='';tell()}
 let lastR=-1;function auto(){let i;do i=Math.random()*RECIPES.length|0;while(i==lastR);use(i)}
-function use(i){lastR=i;const q=RECIPES[i];st.bq=q.f.map(x=>[...x]);st.paper=q.paper;st.name=q.name;paint();fill();sync();tell()}
+function use(i){lastR=i;const q=RECIPES[i];st.bq=Array.from({length:FULL},(_,i)=>[...q.f[i%q.f.length]]);st.paper=q.paper;st.name=q.name;paint();fill();sync();tell()}
 
 /* paper cone, ribbon, cut stems and leaves */
 {const P=[],C=[],S=[],D=[],T=[],put=(x,y,z,c,l,s,d,tag=0)=>{P.push(x,y,z);C.push(c.r*l,c.g*l,c.b*l);S.push(s);D.push(d);T.push(tag,l)},c=new THREE.Color(),W=new THREE.Color('#fff6ee');
  const sp=innerWidth<700?.058:.046,A=WIDE+.1;
- for(let t=.12;t<2.35;t+=sp)for(let a=0,m=Math.ceil(TAU*(.1+t*Math.sin(A))/sp);a<m;a++){const th=a/m*TAU,back=(1-Math.cos(th))/2,edge=1.5+.75*back+.07*Math.sin(th*7);if(t>edge)continue;
+ for(let t=.12;t<2.35;t+=sp)for(let a=0,m=Math.ceil(TAU*(.1+t*Math.sin(A))/sp);a<m;a++){const th=a/m*TAU,back=(1-Math.cos(th))/2,edge=1.6+.12*back+.07*Math.sin(th*7);if(t>edge)continue;
   const fold=Math.sin(th*11+t*1.2),r=.1+t*Math.sin(A)*(1+.05*fold*t);put(r*Math.sin(th),t*Math.cos(A)*(1-.03*fold),r*Math.cos(th),W,(.74+.2*fold)*(t>edge-sp*1.6?1.25:1),sp*1.75,t*.25,1)}
  for(let y=-.13;y<.16;y+=.04)for(let a=0;a<40;a++){const th=a/40*TAU;put(.215*Math.sin(th),y,.215*Math.cos(th),W,.85+.15*Math.sin(th*3),.07,.5,2)}
  for(const g of[-1,1]){for(let j=0;j<=34;j++)for(let w=-2;w<=2;w++){const a=j/34*Math.PI;put(g*.62*Math.sin(a)*(1-.25*Math.cos(a)),.2*Math.sin(2*a)+.12*Math.sin(a)+w*.012,.27+w*.05+.1*Math.sin(a),W,.75+.3*Math.cos(a)*g*.6+.1*(w==2),.075,.6+j/90,2)}
   for(let j=0;j<=24;j++)for(let w=-2;w<=2;w++){const u=j/24;put(g*(.05+.34*u+.05*Math.sin(u*7))+w*.036,-.85*u,.27+.12*Math.sin(u*5),W,.8+.2*Math.sin(u*7),.07,.7+u*.3,2)}}
  for(let i=0;i<13;i++){const th=i*2.4,r=.3*Math.sqrt(i/13);for(let j=0;j<110;j++){const u=j/110,a=j*2.4;c.copy(G1).lerp(G2,.25+.3*Math.cos(a));put(r*(.4+u)*Math.sin(th)+.036*Math.cos(a),-u*(.82+.1*Math.sin(i*5)),r*(.4+u)*Math.cos(th)+.036*Math.sin(a),c,.85,.055,u*.3)}}
+ /* a cushion of leaves under the flowers, so no bare stems show from any side */
+ for(let j=0,m=Math.round(TAU*2.6*(1-Math.cos(WIDE+.08))/sp/sp);j<m;j++){const h=1-(j+.5)/m*(1-Math.cos(WIDE+.08)),q=Math.sqrt(1-h*h),th=j*2.39996,b=Math.sin(th*9+h*31)*Math.sin(h*47),L=1.66+.09*b;
+  c.copy(G1).lerp(G2,.12+.3*Math.max(0,b));put(q*Math.sin(th)*L,h*L,q*Math.cos(th)*L,c,.72+.25*b,sp*1.7,.3+.3*q)}
  const v=new THREE.Vector3(),e1=new THREE.Vector3(),e2=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
- for(let i=0;i<20;i++){const th=i*TAU/20+.1*(i%3),ph=WIDE-.02+.1*(i%2)-.12*Math.cos(th);v.set(Math.sin(ph)*Math.sin(th),Math.cos(ph),Math.sin(ph)*Math.cos(th));e1.crossVectors(up,v).normalize();e2.crossVectors(v,e1);
-  for(let j=0;j<24;j++)for(let h=-4;h<=4;h++){const u=j/23,w=.2*Math.sin(Math.PI*u**.8),L=1.6+u*1.1,x=h/4*w;c.copy(G1).lerp(G2,h?u*.5:.85);put(v.x*L+e1.x*x-e2.x*u*u*.25,v.y*L+e1.y*x-e2.y*u*u*.25,v.z*L+e1.z*x-e2.z*u*u*.25,c,.9,.066,.3+u*.3)}}
+ for(let i=0;i<20;i++){const th=i*TAU/20+.1*(i%3),ph=WIDE+.02+.1*(i%2);v.set(Math.sin(ph)*Math.sin(th),Math.cos(ph),Math.sin(ph)*Math.cos(th));e1.crossVectors(up,v).normalize();e2.crossVectors(v,e1);
+  for(let j=0;j<24;j++)for(let h=-4;h<=4;h++){const u=j/23,w=.2*Math.sin(Math.PI*u**.8),L=1.45+u*.85,x=h/4*w;c.copy(G1).lerp(G2,h?u*.5:.85);put(v.x*L+e1.x*x-e2.x*u*u*.25,v.y*L+e1.y*x-e2.y*u*u*.25,v.z*L+e1.z*x-e2.z*u*u*.25,c,.9,.066,.3+u*.3)}}
  const b={P:new Float32Array(P),C:new Float32Array(C),S:new Float32Array(S),D:new Float32Array(D)};wrap=cloud({P:b.P.map((v,i)=>i%3==1?v-rnd(1.5):v*2.2),C:b.C.map(v=>v*.3)},b,0);wrap.k=0;wrap.tag=T;bqG.add(wrap)}
 function paint(){const p=PAPER[st.paper],a=wrap.geometry.attributes.c1;for(let i=0;i<a.count;i++){const g=wrap.tag[i*2],l=wrap.tag[i*2+1],c=g==1?p.a:g==2?p.b:0;if(c)a.setXYZ(i,c.r*l,c.g*l,c.b*l)}a.needsUpdate=true}
 /* background: everything is worked out from one color; light ones get dark text and dark letters */
@@ -239,7 +243,7 @@ let W=0,H=0;const ro=new ResizeObserver(()=>{W=stage.clientWidth;H=stage.clientH
 let last=0;function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!calm)U.t.value+=dt;
  if(big){bigK=Math.min(1,bigK+dt/3.2);big.material.uniforms.k.value=bigK}
  if(bqG.visible){const n=bq.length,f=1-Math.exp(-dt*5);bq.forEach((m,i)=>{m.k=Math.min(1,m.k+dt/2.2);m.material.uniforms.k.value=Math.max(0,m.k);aim(m,slot(i,n),calm?1:f)});
-  wrap.k=Math.min(1,wrap.k+dt/2);wrap.material.uniforms.k.value=Math.max(0,wrap.k);wrap.material.uniforms.sl.value=0;const w=.5+.5*Math.min(1,.36*Math.sqrt(n)/WIDE);wrap.scale.x+=(w-wrap.scale.x)*f;wrap.scale.z=wrap.scale.x}
+  wrap.k=Math.min(1,wrap.k+dt/2);wrap.material.uniforms.k.value=Math.max(0,wrap.k);wrap.material.uniforms.sl.value=0;const w=.5+.5*Math.min(1,.3*Math.sqrt(n)/WIDE);wrap.scale.x+=(w-wrap.scale.x)*f;wrap.scale.z=wrap.scale.x}
  for(const m of garden){m.k=Math.min(1,m.k+dt/1.8);m.material.uniforms.k.value=m.k}
  if(!pts.size){vy*=.94;yaw+=vy+(calm?0:Math.cos(U.t.value*.3)*dt*.16)}
  const fit=dist*Math.max(1,.78/Math.max(.3,W/H));
