@@ -108,7 +108,7 @@ const rain=scatter(700,i=>{const a=rnd(TAU),r=rnd(10,5);return[[Math.round(r*Mat
 cloud(rain,rain,2);
 
 /* ---------- state ---------- */
-const st={mode:'bouquet',kind:'Rose',col:0,pet:8,word:'',paper:0,bq:[],name:'',bg:'#4a1530'},NK=Object.keys(KINDS),MAX=18,BIG=innerWidth<700?11000:15000;let big,bigK=0,garden=[];
+const st={mode:'bouquet',kind:'Rose',col:0,pet:8,word:'',msg:'',paper:0,bq:[],name:'',bg:'#4a1530'},NK=Object.keys(KINDS),MAX=18,BIG=innerWidth<700?11000:15000;let big,bigK=0,garden=[];
 const skyStart=b=>({P:b.P.map((v,i)=>i%3==1?rnd(9,4):Math.round((v*1.6+rnd(1.5,-1.5))*4)/4),C:b.C.map(v=>v*.5)});
 function bloom(fresh){const b=build(st.kind,COLS[st.col],st.pet,BIG);let from;
  if(big&&!fresh){const g=big.geometry.attributes,k=bigK;from={P:new Float32Array(BIG*3),C:new Float32Array(BIG*3)};
@@ -145,7 +145,7 @@ function swap(i,x){uproot(bq[i]);st.bq[i]=x;bq[i]=stalk(x,0);aim(bq[i],slot(i,bq
 let lastR=-1;function auto(){let i;do i=Math.random()*RECIPES.length|0;while(i==lastR);use(i)}
 function use(i){lastR=i;const q=RECIPES[i];st.bq=q.f.map(x=>[...x]);st.paper=q.paper;st.name=q.name;paint();fill();sync();tell()}
 
-/* paper cone, ribbon, cut stems, leaves and baby's breath */
+/* paper cone, ribbon, cut stems and leaves */
 {const P=[],C=[],S=[],D=[],T=[],put=(x,y,z,c,l,s,d,tag=0)=>{P.push(x,y,z);C.push(c.r*l,c.g*l,c.b*l);S.push(s);D.push(d);T.push(tag,l)},c=new THREE.Color(),W=new THREE.Color('#fff6ee');
  const sp=innerWidth<700?.058:.046,A=WIDE+.1;
  for(let t=.12;t<2.35;t+=sp)for(let a=0,m=Math.ceil(TAU*(.1+t*Math.sin(A))/sp);a<m;a++){const th=a/m*TAU,back=(1-Math.cos(th))/2,edge=1.5+.75*back+.07*Math.sin(th*7);if(t>edge)continue;
@@ -157,7 +157,6 @@ function use(i){lastR=i;const q=RECIPES[i];st.bq=q.f.map(x=>[...x]);st.paper=q.p
  const v=new THREE.Vector3(),e1=new THREE.Vector3(),e2=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
  for(let i=0;i<20;i++){const th=i*TAU/20+.1*(i%3),ph=WIDE-.02+.1*(i%2)-.12*Math.cos(th);v.set(Math.sin(ph)*Math.sin(th),Math.cos(ph),Math.sin(ph)*Math.cos(th));e1.crossVectors(up,v).normalize();e2.crossVectors(v,e1);
   for(let j=0;j<24;j++)for(let h=-4;h<=4;h++){const u=j/23,w=.2*Math.sin(Math.PI*u**.8),L=1.6+u*1.1,x=h/4*w;c.copy(G1).lerp(G2,h?u*.5:.85);put(v.x*L+e1.x*x-e2.x*u*u*.25,v.y*L+e1.y*x-e2.y*u*u*.25,v.z*L+e1.z*x-e2.z*u*u*.25,c,.9,.066,.3+u*.3)}}
- for(let i=0;i<46;i++){const th=i*2.39996+1.5,ph=(WIDE+.12)*Math.sqrt((i+3)/49),L=2.45+rnd(.4,.1);for(let j=0;j<9;j++){const q=j?.055:0,a=j*.785;put(Math.sin(ph)*Math.sin(th)*L+q*Math.cos(a),Math.cos(ph)*L+(j?0:.03),Math.sin(ph)*Math.cos(th)*L+q*Math.sin(a),j?W:COLS[3].c[1],.98,.075,.9)}}
  const b={P:new Float32Array(P),C:new Float32Array(C),S:new Float32Array(S),D:new Float32Array(D)};wrap=cloud({P:b.P.map((v,i)=>i%3==1?v-rnd(1.5):v*2.2),C:b.C.map(v=>v*.3)},b,0);wrap.k=0;wrap.tag=T;bqG.add(wrap)}
 function paint(){const p=PAPER[st.paper],a=wrap.geometry.attributes.c1;for(let i=0;i<a.count;i++){const g=wrap.tag[i*2],l=wrap.tag[i*2+1],c=g==1?p.a:g==2?p.b:0;if(c)a.setXYZ(i,c.r*l,c.g*l,c.b*l)}a.needsUpdate=true}
 /* background: everything is worked out from one color; light ones get dark text and dark letters */
@@ -196,11 +195,12 @@ $('cols').innerHTML=COLS.map((c,i)=>`<button data-c="${i}" aria-label="${c.name}
 function sync(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.kind));
  document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==st.col));document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b==st.bg));$('bgany').value=st.bg;document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==st.paper));document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==st.mode));
  if(EDIT)try{localStorage.setItem('codebloom',JSON.stringify(st))}catch{}
- $('pet').value=st.pet;if($('word').value!=st.word)$('word').value=st.word}
+ $('pet').value=st.pet;if($('word').value!=st.word)$('word').value=st.word;if($('msg').value!=st.msg)$('msg').value=st.msg}
 $('kinds').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k){st.kind=k;st.pet=KINDS[k].pet;sync();if(st.mode=='garden')bloom()}};
 $('cols').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c){st.col=+c;sync();if(st.mode=='garden')bloom()}};
 let wait;$('pet').oninput=e=>{st.pet=+e.target.value;clearTimeout(wait);wait=setTimeout(bloom,120)};
 $('word').oninput=e=>{st.word=e.target.value;letters(st.word);sync()};
+$('msg').oninput=e=>{st.msg=e.target.value;sync()};
 $('paper').onclick=e=>{const p=e.target.closest('[data-p]')?.dataset.p;if(p){st.paper=+p;paint();sync()}};
 $('bgs').innerHTML='<p>Background</p>'+BGS.map(([n,h])=>`<button data-b="${h}" aria-label="${n}" title="${n}"><i style="background:${h}"></i></button>`).join('')+'<label title="Any color"><i></i><input type="color" id="bgany" aria-label="Any background color"></label>';
 const bgOpen=o=>{$('bgs').hidden=!o;$('bgb').setAttribute('aria-expanded',o)},setBg=h=>{st.bg=h;ground2(h);sync()};
@@ -210,13 +210,28 @@ $('seg').onclick=e=>{const m=e.target.closest('[data-m]')?.dataset.m;if(m&&m!=st
 $('auto').onclick=auto;$('add').onclick=()=>{add([NK.indexOf(st.kind),st.col]);sync()};
 $('pop').onclick=()=>{if(!bq.length)return;uproot(bq.pop());st.bq.pop();st.name='';tell();sync()};
 $('again').onclick=()=>bloom(true);$('undo').onclick=()=>uproot(garden.pop());
-let noteTimer;function note(on){clearTimeout(noteTimer);$('note').classList.remove('on');$('note').textContent=GIFT.message||'';if(on)noteTimer=setTimeout(()=>$('note').classList.add('on'),calm?0:4200)}
-$('hide').onclick=()=>{quiet=!quiet;bgOpen(false);for(const i of['panel','head','seg','bgb','copy'])$(i).hidden=quiet;$('hide').textContent=quiet?'Edit':'Gift view';$('hide').setAttribute('aria-expanded',!quiet);
+let noteTimer;function note(on){clearTimeout(noteTimer);$('note').classList.remove('on');$('note').textContent=st.msg||'';if(on)noteTimer=setTimeout(()=>$('note').classList.add('on'),calm?0:4200)}
+$('hide').onclick=()=>{quiet=!quiet;bgOpen(false);for(const i of['panel','head','seg','bgb','share'])$(i).hidden=quiet;$('hide').textContent=quiet?'Edit':'Gift view';$('hide').setAttribute('aria-expanded',!quiet);
  note(quiet);if(quiet)st.mode=='garden'?bloom(true):fill()};
-$('copy').onclick=async()=>{const {mode,kind,col,pet,word,paper,bq,bg}=st,text='/* The gift. Paste new settings from the editor (index.html?edit) over this whole file. */\nwindow.GIFT = '+
-  JSON.stringify({message:GIFT.message||'',mode,word,bg,paper,bq,kind,col,pet},null,1).replace(/\[\s+(\d+),\s+(\d+)\s+\]/g,'[$1, $2]')+';\n';
+$('copy').onclick=async()=>{const {mode,kind,col,pet,word,msg,paper,bq,bg}=st,text='/* The gift. Paste new settings from the editor (index.html?edit) over this whole file. */\nwindow.GIFT = '+
+  JSON.stringify({message:msg,mode,word,bg,paper,bq,kind,col,pet},null,1).replace(/\[\s+(\d+),\s+(\d+)\s+\]/g,'[$1, $2]')+';\n';
  try{await navigator.clipboard.writeText(text);$('copy').textContent='Copied. Paste into js/gift.js'}catch{prompt('Copy this into js/gift.js',text)}
  setTimeout(()=>$('copy').textContent='Copy gift settings',3500)};
+
+/* ---------- share links: the whole gift travels in the part after #, so no server is needed.
+   #g= is base64url of [version, garden?, kind, color, petals, paper, background, bouquet as digit pairs, word, message] ---------- */
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const pack=()=>b64(JSON.stringify([1,st.mode=='garden'?1:0,NK.indexOf(st.kind),st.col,st.pet,st.paper,st.bg.slice(1),st.bq.map(x=>x.join('')).join(''),st.word,st.msg]));
+function unpack(){const g=new URLSearchParams(location.hash.slice(1)).get('g');if(!g)return null;
+ try{const[v,m,k,col,pet,paper,bg,bq,word,msg]=JSON.parse(unb64(g));if(v!==1)return null;
+  return{mode:m?'garden':'bouquet',kind:NK[k],col,pet,paper,bg:'#'+bg,bq:(String(bq).match(/\d\d/g)||[]).map(x=>[+x[0],+x[1]]),word,msg}}catch{return null}}
+$('link').onclick=async()=>{const url=location.href.split(/[?#]/)[0]+'#g='+pack(),b=$('link');
+ if(location.protocol=='file:')tell('This link only opens on this computer. Put the site online, for example on GitHub Pages, to share it.');
+ try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:document.title,url});return}
+  await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch(e){if(e.name=='AbortError')return;prompt('Copy this link',url)}
+ setTimeout(()=>b.textContent='Share link',3500)};
+addEventListener('hashchange',()=>location.reload());
 
 /* ---------- run ---------- */
 let W=0,H=0;const ro=new ResizeObserver(()=>{W=stage.clientWidth;H=stage.clientHeight;const d=Math.min(devicePixelRatio||1,2);
@@ -231,8 +246,9 @@ let last=0;function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;i
  U.far.value=fit;cam.position.set(Math.sin(yaw)*Math.cos(pitch)*fit,1.95+Math.sin(pitch)*fit,Math.cos(yaw)*Math.cos(pitch)*fit);cam.lookAt(0,1.95,0);
  R.render(scene,cam);requestAnimationFrame(frame)}
 const seed=()=>[[-2.1,1.1,'Tulip',3],[2.2,.9,'Sakura',1],[-3,-1.6,'Sunflower',3],[2.9,-1.7,'Lily',4],[.9,2.3,'Tulip',6],[-1.2,2.5,'Sakura',5]].forEach(a=>plant(...a));
-function start(d){d=GIFT;if(EDIT)try{d=JSON.parse(localStorage.getItem('codebloom'))||GIFT}catch{}
- if(KINDS[d?.kind]&&COLS[d.col]&&PAPER[d.paper]&&Array.isArray(d.bq)&&d.bq.every(x=>NK[x[0]]&&COLS[x[1]]))Object.assign(st,{mode:d.mode,kind:d.kind,col:d.col,pet:d.pet||8,paper:d.paper,bg:d.bg,name:d.name||'',bq:d.bq.slice(0,MAX),word:String(d.word||'').slice(0,40)});
+/* a shared link wins, then (in the editor) the last bouquet you worked on, then js/gift.js */
+function start(d){d=unpack();if(!d){d=GIFT;if(EDIT)try{d=JSON.parse(localStorage.getItem('codebloom'))||GIFT}catch{}}
+ if(KINDS[d?.kind]&&COLS[d.col]&&PAPER[d.paper]&&Array.isArray(d.bq)&&d.bq.every(x=>NK[x[0]]&&COLS[x[1]]))Object.assign(st,{mode:d.mode,kind:d.kind,col:+d.col,pet:Math.min(14,Math.max(4,+d.pet||8)),paper:+d.paper,bg:d.bg,name:d.name||'',bq:d.bq.slice(0,MAX),word:String(d.word||'').slice(0,40),msg:String(d.msg??d.message??'').slice(0,200)});
  if(!/^#[0-9a-f]{6}$/i.test(st.bg))st.bg=BGS[0][1];ground2(st.bg);
  letters(st.word);if(!st.bq.length)use(0);else paint();mode(st.mode=='garden'?'garden':'bouquet');quiet=!EDIT;if(quiet)note(true);requestAnimationFrame(frame)}
 start();

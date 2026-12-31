@@ -45,13 +45,17 @@ label{flex:none;color:var(--soft);font-size:15px}
 #paper [aria-pressed=true] i{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--ink)}
 .go{background:var(--hot);border-color:var(--hot);color:#24060f;font-weight:600}.grow{flex:1}
 #pet{flex:1;height:44px;accent-color:var(--hot)}
-#word{flex:1;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);padding:0 16px}
-#word::placeholder{color:var(--soft)}
+#word,#msg{flex:1;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);padding:0 16px}
+#word::placeholder,#msg::placeholder{color:var(--soft)}
+.full{grid-column:1/-1}
 @media(max-width:640px){#panel{grid-template-columns:minmax(0,1fr);gap:5px;padding:8px 14px 10px}
 #kinds,#cols{gap:4px;justify-content:space-between}#kinds .b{padding:0 11px;font-size:15px}.b{padding:0 13px}.row{gap:6px}}
-/* bottom of the picture: the copy button (editor) and the message (gift) */
-#copy{position:absolute;z-index:1;left:50%;bottom:14px;transform:translateX(-50%)}
+/* bottom of the picture: the share buttons (editor) and the message (gift) */
+#share{position:absolute;z-index:1;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px}
+/* top right of the gift: a way for the person who got it to make their own */
+#make{display:none;position:absolute;z-index:1;right:16px;top:16px;align-items:center;text-decoration:none;font-size:15px;opacity:.85}
+.gift #make{display:inline-flex}
 #note{position:absolute;z-index:1;left:20px;right:20px;bottom:max(28px,env(safe-area-inset-bottom));margin:0 auto;max-width:34ch;text-align:center;white-space:pre-line;font:400 clamp(20px,3vw,28px)/1.35 Marcellus,"Noto Serif Georgian",Sylfaen,serif;color:inherit;text-shadow:0 0 12px var(--b3),0 0 4px var(--b3);opacity:0;transition:opacity 1.6s;pointer-events:none}
 #note.on{opacity:1}
 /* what the person receiving the gift sees: no controls at all */
-.gift #panel,.gift #head,.gift #seg,.gift #hide,.gift #bgb,.gift #copy{display:none!important}
+.gift #panel,.gift #head,.gift #seg,.gift #hide,.gift #bgb,.gift #share{display:none!important}

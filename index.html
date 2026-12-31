@@ -18,7 +18,8 @@
 <button class="b" id="hide" aria-expanded="true">Gift view</button>
 <button id="bgb" aria-label="Background color" title="Background color" aria-expanded="false" aria-controls="bgs"><i></i></button>
 <div id="bgs" hidden></div>
-<button class="b go" id="copy">Copy gift settings</button>
+<div id="share"><button class="b go" id="link">Share link</button><button class="b" id="copy">Copy gift settings</button></div>
+<a class="b" id="make" href="?edit">Make your own</a>
 <p id="note" aria-live="polite"></p>
 </main>
 <section id="panel" aria-label="Flower controls">
@@ -27,6 +28,7 @@
 <div class="row" data-for="bouquet"><button class="b grow" id="auto">Surprise me</button><button class="b" id="pop">Undo</button><button class="b go grow" id="add">Add flower</button></div>
 <div class="row" data-for="garden"><label for="pet">Petals</label><input id="pet" type="range" min="4" max="14" value="8"><button class="b" id="undo">Undo</button><button class="b go" id="again">Bloom</button></div>
 <div class="row"><input id="word" maxlength="40" autocomplete="off" aria-label="Name or message inside the petals" placeholder="Name in the petals"><div class="row" id="paper" data-for="bouquet" role="group" aria-label="Wrapping paper"></div></div>
+<div class="row full"><input id="msg" maxlength="200" autocomplete="off" aria-label="Message shown under the flowers" placeholder="Message on the card"></div>
 </section>
 <script src="js/three.min.js"></script>
 <script src="js/gift.js"></script>
